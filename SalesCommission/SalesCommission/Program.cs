@@ -82,6 +82,26 @@ if (isValid)
     }
 
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+
+    string performanceStatus;
+
+    if (targetAchievementPercentage >= 150m)
+    {
+        performanceStatus = "Outstanding";
+    }
+    else if (targetAchievementPercentage >= 100m)
+    {
+        performanceStatus = "Target Achieved";
+    }
+    else if (targetAchievementPercentage >= 50m)
+    {
+        performanceStatus = "Below Target";
+    }
+    else
+    {
+        performanceStatus = "Needs Improvement";
+    }
+
     //==============REPORT=========================
     Console.WriteLine("====================================================");
     Console.WriteLine("===========MONTHLY SALES COMPENSATION REPORT=========");
@@ -103,6 +123,8 @@ if (isValid)
     Console.WriteLine($"Performance Bonus : {performanceBonus:N2} EGP");
     Console.WriteLine("--------------------------------------------------");
     Console.WriteLine($"Final Compensation : {finalCompensation:N2} EGP");
+    Console.WriteLine($"Performance Status : {performanceStatus}");
+
 }
 else
 {
