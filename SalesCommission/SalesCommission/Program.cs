@@ -73,7 +73,7 @@ if (isValid)
     
     //==============REPORT=========================
     Console.WriteLine("Employee Name: {0}", employeeName);
-    Console.WriteLine("Net Sales: {0}", netSales);
+    Console.WriteLine("Basic Salary: {0:C}", basicSalary);
 }
 else
 {
