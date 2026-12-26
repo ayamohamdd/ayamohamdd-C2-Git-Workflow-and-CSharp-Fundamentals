@@ -11,23 +11,23 @@ String errorMessage = "";
 if (basicSalary < 0)
 {
     isValid = false;
-    errorMessage = "Basic salary cannot be negative";
+    errorMessage = "Basic salary cannot be negative.";
 
 }
 else if (grossSales < 0)
 {
     isValid = false;
-    errorMessage = "Gross sales cannot be negative";
+    errorMessage = "Gross sales cannot be negative.";
 }
 else if (returnedProducts < 0)
 {
     isValid = false;
-    errorMessage = "Returned products value cannot be negative";
+    errorMessage = "Returned products value cannot be negative.";
 }
 else if (returnedProducts > grossSales)
 {
     isValid = false;
-    errorMessage = "Returned products value cannot exceed gross sales";
+    errorMessage = "Returned products value cannot exceed gross sales.";
 }
 else if (monthlyTarget <= 0)
 {
