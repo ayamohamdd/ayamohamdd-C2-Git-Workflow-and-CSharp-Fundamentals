@@ -1,5 +1,27 @@
-﻿String employeeName = "Mona Adel";
-decimal basicSalary = 5000.00m;
-decimal grossSales = 15000.00m;
-decimal returnedProducts = 2000.00m;
-decimal monthlyTarget = 10000.00m;
+﻿// ========== EMPLOYEE DATA ==========
+String employeeName = "Mona Adel";
+decimal basicSalary = 8000m;
+decimal grossSales = 210000m;
+decimal returnedProducts = 6000m;
+decimal monthlyTarget = 120000m;
+
+//========VALIDATION=========================
+bool isValid = true;
+String errorMessage = "";
+
+if (isValid)
+{
+    // =============CALCULATIONS=================
+    decimal netSales = grossSales - returnedProducts;
+
+    //==============REPORT=========================
+    Console.WriteLine("Employee Name: {0}", employeeName);
+    Console.WriteLine("Net Sales: {0}", netSales);
+}
+else
+{
+    Console.WriteLine("Error: {0}", errorMessage);
+}
+
+       
+   
