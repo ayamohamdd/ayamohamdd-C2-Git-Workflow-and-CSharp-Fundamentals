@@ -13,6 +13,7 @@ if (isValid)
 {
     // =============CALCULATIONS=================
     decimal netSales = grossSales - returnedProducts;
+    double targetAchievementPercentage = (double)(netSales / monthlyTarget) * 100;
 
     //==============REPORT=========================
     Console.WriteLine("Employee Name: {0}", employeeName);
