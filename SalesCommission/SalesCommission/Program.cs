@@ -33,6 +33,10 @@ if (isValid)
     {
         isValid = false;
         errorMessage = "Returned products value cannot exceed gross sales";
+    }else if(monthlyTarget <= 0)
+    {
+        isValid = false;
+        errorMessage = "Monthly target must be greater than zero.";
     }
     
     //==============REPORT=========================
