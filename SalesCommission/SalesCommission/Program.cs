@@ -8,13 +8,40 @@ decimal monthlyTarget = 120000m;
 //========VALIDATION=========================
 bool isValid = true;
 String errorMessage = "";
+if (basicSalary < 0)
+{
+    isValid = false;
+    errorMessage = "Basic salary cannot be negative";
+
+}
+else if (grossSales < 0)
+{
+    isValid = false;
+    errorMessage = "Gross sales cannot be negative";
+}
+else if (returnedProducts < 0)
+{
+    isValid = false;
+    errorMessage = "Returned products value cannot be negative";
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    errorMessage = "Returned products value cannot exceed gross sales";
+}
+else if (monthlyTarget <= 0)
+{
+    isValid = false;
+    errorMessage = "Monthly target must be greater than zero.";
+}
 
 if (isValid)
 {
     // =============CALCULATIONS=================
     decimal netSales = grossSales - returnedProducts;
 
-    //==============REPORT=========================
+
+       //==============REPORT=========================
     Console.WriteLine("Employee Name: {0}", employeeName);
     Console.WriteLine("Net Sales: {0}", netSales);
 }
