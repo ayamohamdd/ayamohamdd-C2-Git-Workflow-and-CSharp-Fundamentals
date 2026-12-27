@@ -1,13 +1,28 @@
 ﻿// ========== EMPLOYEE DATA ==========
-String employeeName = "Mona Adel";
+string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
 decimal returnedProducts = 6000m;
 decimal monthlyTarget = 120000m;
 
+
+// ========== BUSINESS RULES ==========
+const decimal BelowTargetThreshold = 50m;
+const decimal TargetAchievedThreshold = 100m;
+const decimal OutstandingThreshold = 150m;
+
+const decimal NoCommissionRate = 0m;
+const decimal LowCommissionRate = 0.02m;
+const decimal MediumCommissionRate = 0.05m;
+const decimal HighCommissionRate = 0.08m;
+
+const decimal MaxReturnRateBeforeDeduction = 10m;
+const decimal MaxReturnRateForBonus = 5m;
+const decimal CommissionDeductionRate = 0.5m;
+const decimal PerformanceBonusAmount = 2000m;
 //========VALIDATION=========================
 bool isValid = true;
-String errorMessage = "";
+string errorMessage = "";
 if (basicSalary < 0)
 {
     isValid = false;
@@ -39,26 +54,30 @@ if (isValid)
 {
     // =============CALCULATIONS=================
     decimal netSales = grossSales - returnedProducts;
-    decimal targetAchievementPercentage = (decimal)(netSales / monthlyTarget) * 100;
+    decimal targetAchievementPercentage = (netSales / monthlyTarget) * 100;
     decimal commissionRate;
+    string performanceStatus;
 
-    if (targetAchievementPercentage < 50m)
+    if (targetAchievementPercentage < BelowTargetThreshold)
     {
-        commissionRate = 0m;
+        commissionRate = NoCommissionRate;
+        performanceStatus = "Needs Improvement";
     }
-    else if (targetAchievementPercentage < 100m)
+    else if (targetAchievementPercentage < TargetAchievedThreshold)
     {
-        commissionRate = 0.02m;
+        commissionRate = LowCommissionRate;
+        performanceStatus = "Below Target";
     }
-    else if (targetAchievementPercentage < 150m)
+    else if (targetAchievementPercentage < OutstandingThreshold)
     {
-        commissionRate = 0.05m;
+        commissionRate = MediumCommissionRate;
+        performanceStatus = "Target Achieved";
     }
     else
     {
-        commissionRate = 0.08m;
+        commissionRate = HighCommissionRate;
+        performanceStatus = "Outstanding";
     }
-
     decimal originalCommission = netSales * commissionRate;
 
     decimal returnRate = 0m;
@@ -69,45 +88,27 @@ if (isValid)
     }
     decimal commissionDeduction = 0m;
 
-    if (returnRate > 10m)
+    if (returnRate > MaxReturnRateBeforeDeduction)
     {
-        commissionDeduction = originalCommission * 0.5m;
+        commissionDeduction = originalCommission * CommissionDeductionRate;
     }
     decimal finalCommission = originalCommission - commissionDeduction;
     decimal performanceBonus = 0m;
 
-    if (targetAchievementPercentage >= 150m && returnRate <= 5m)
+    if (targetAchievementPercentage >= OutstandingThreshold && returnRate <= MaxReturnRateForBonus)
     {
-        performanceBonus = 2000m;
+        performanceBonus = PerformanceBonusAmount;
     }
 
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
-    string performanceStatus;
-
-    if (targetAchievementPercentage >= 150m)
-    {
-        performanceStatus = "Outstanding";
-    }
-    else if (targetAchievementPercentage >= 100m)
-    {
-        performanceStatus = "Target Achieved";
-    }
-    else if (targetAchievementPercentage >= 50m)
-    {
-        performanceStatus = "Below Target";
-    }
-    else
-    {
-        performanceStatus = "Needs Improvement";
-    }
-
+    
     //==============REPORT=========================
     Console.WriteLine("====================================================");
     Console.WriteLine("===========MONTHLY SALES COMPENSATION REPORT=========");
     Console.WriteLine("====================================================");
     Console.WriteLine("Employee Name: {0}", employeeName);
-    Console.WriteLine($"Basic Salary: :{basicSalary:N2} EGP");
+    Console.WriteLine($"Basic Salary: {basicSalary:N2} EGP");
     Console.WriteLine("--------------------------------------------------");
     Console.WriteLine($"Gross Sales : {grossSales:N2} EGP");
     Console.WriteLine($"Returned Products : {returnedProducts:N2} EGP");
